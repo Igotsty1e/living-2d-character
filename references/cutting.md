@@ -1,24 +1,18 @@
-# Нарезка (Python + Pillow, скрипты пишет агент)
+# Cutting (Python and Pillow, the agent writes the scripts)
 
-1. **Ключ.** Пиксели, близкие к `#FF00FF`, становятся прозрачными. На краях убери розовый отсвет: розовую кайму на
-   светлых волосах и одежде верни к цвету соседей.
-2. **Кадры.** Каждую клетку в кадр одного размера (например, 512×512) с запасом над головой для волос. Низ бюста на
-   нижнем крае. Все лица выровняй по голове первого кадра: верх, самая широкая точка, размер.
-3. **Разметка руками, по сетке.** Нарисуй кадры увеличенными (2–8×) с сеткой и подписями координат и прочитай глазами
-   овалы глаз, рот, нос, подбородок, линию, где начинается одежда, и точки плеч. Автоматический поиск по цвету
-   подводит: веснушки, щетина и пряди меняются от кадра к кадру.
-4. **Волосы на лысую голову.** Наложи лысую клетку листа слоёв на кадр 1 (масштаб и сдвиг по голове), волосы
-   переедут вместе с ней. Под краем волос у головы подложи узкую полосу более тёмного тона волос, чтобы между
-   волосами и головой не светился фон. Волосы рисуются **за** головой, а над линией бровей **поверх** неё: тогда
-   боковые пряди уходят за уши и щёки. Не растягивай волосы по ширине головы: становится хуже.
-5. **Нос один на все лица.** В каждом лице генератор рисует нос чуть иначе, и на реакциях нос прыгает. Положи нос
-   спокойного кадра на остальные лица. Проверяй числом: в рамке носа меняется меньше 10 % пикселей.
-6. **Рот.** Из листа ртов бери только губы: маска по расстоянию от цвета кожи вокруг рта (правило «губы красные»
-   примет загар за губы). Каждую форму масштабируй к ширине спокойных губ. Спокойные губы под новыми формами закрась
-   кожей, начиная от кожи, иначе останется красный ореол.
-7. **Глаза.** Отметь каждый глаз миндалём (уголки, верхняя дуга под ресницами, нижняя дуга над нижним веком) и
-   радужку кругом. Перерисуй глазное яблоко без радужки (белок и тень от века), радужку сохрани отдельным слоем:
-   её будет двигать код. Веко для моргания вырежи из кадра «моргает».
-8. **Мягкие края:** вклеивая слой с мягкой маской, задавай прозрачность напрямую (`putalpha`), а не накладывай на
-   прозрачные пиксели, иначе будет тёмная кайма.
-9. Сохрани все команды нарезки в один скрипт по персонажу: тогда любое исправление пересобирается одной командой.
+1. **Key.** Pixels close to `#FF00FF` become transparent. Remove the pink glow at the edges: return a pink rim on light
+   hair and clothes to the colour of its neighbours.
+2. **Frames.** Every picture goes into a frame of one size (512×512, and 1024×1024 for big portraits) with room above
+   the head for hair. The bottom of the figure sits on the bottom edge. Save each part as the **full frame** with the
+   part in its place: the code then draws every layer over the same mesh and never positions anything.
+3. **Marks by hand, on a grid.** Draw the frames enlarged with a grid and coordinates and read off the eyes, the mouth,
+   the chin, the line where the clothes begin and the shoulder points. Searching by colour fails: freckles, stubble and
+   strands change from frame to frame. Every character gets their own marks, never another one's.
+4. **Hair on the bald head.** Draw it behind the head, and above the brow line over it as well: then the side locks go
+   behind the ears. Under the inner edge lay a narrow strip of a darker hair tone so the background does not shine
+   through; look at it enlarged, a flat strip reads as a headband. Do not stretch the hair to fit the head.
+5. **The mouth layer** is a little wider than the zone that was changed, so it covers the corners of the calm mouth. On
+   narrow mouths (M, O, OO) paint the calm corners out with the skin around them.
+6. **Soft edges:** set the alpha directly (`putalpha`). Pasting with a soft mask onto transparent pixels leaves a dark
+   rim.
+7. Keep all commands for a character in one script: any fix is then one run.

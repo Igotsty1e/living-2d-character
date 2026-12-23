@@ -1,112 +1,103 @@
 ---
 name: living-2d-character
 description: >
-  Делает живого 2D-персонажа в текущем проекте: листы «на вырезку» от генератора картинок, нарезка на слои
-  скриптами, оживление на гнущейся сетке в коде (дыхание, моргание, взгляд, речь губами, реакции, волосы прядями),
-  видео 60 fps по кадрам. Используй, когда просят живого или говорящего персонажа, анимированный портрет, 2D-анимацию
-  героя, «как Live2D, но в коде». Триггеры: "живой персонаж", "оживи персонажа", "анимированный портрет",
-  "говорящий персонаж", "2D-анимация персонажа", "living portrait", "animate a 2D character", "talking character".
+  Makes a living 2D character in the current project: pictures drawn in parts by an image generator, cut into layers by
+  scripts, brought to life on a bending mesh in code (breathing, blinking, glances, lip movement, reactions, locks of
+  hair), and 60 fps video frame by frame. Use when asked for a living or talking character, an animated portrait,
+  2D character animation, or "like Live2D but in code". Triggers: "living character", "talking character", "animate a
+  2D character", "animated portrait", "living portrait", "живой персонаж", "оживи персонажа", "говорящий персонаж".
 ---
 
-# Живой 2D-персонаж в этом проекте
+# A living 2D character in this project
 
-Персонаж дышит, моргает, водит глазами, говорит губами по слогам, радуется, обижается, а волосы качаются прядями.
-Он рисуется генератором картинок, режется на слои скриптами и оживает в коде проекта, без платных программ
-анимации. Это проверенный путь из нашей браузерной игры: числа и ошибки взяты из реальных проб.
+The character breathes, blinks, looks around, speaks with the lips, is glad or hurt, and the hair swings in locks. An
+image generator draws it, scripts cut it into layers, and the project's own code moves it. The numbers and mistakes come
+from a released browser game.
 
-Подробности по шагам лежат рядом, читай их перед своим шагом:
-- `references/sheets.md`: правила и шаблоны промптов для листов;
-- `references/cutting.md`: нарезка на слои;
-- `references/motion.md`: живой персонаж в коде, все тайминги, видео по кадрам;
-- `references/mistakes.md`: наши ошибки, сверяйся перед каждым показом.
+Read each file before its step:
+- `references/pictures.md`: what to draw, prompts, keeping one face;
+- `references/cutting.md`: cutting into layers;
+- `references/motion.md`: the character in code, all timings, video;
+- `references/mistakes.md`: check it before you show anything;
+- `example/index.html`: the smallest working version, one page of WebGL.
 
-## Правила
+## Rules
 
-1. **Один персонаж за раз.** Второго начинай, когда первый принят.
-2. **Человек одобряет каждый шаг:** стиль, каждый лист, каждое видео. Одобрение шага не переносится на соседний.
-3. **Показывай так, как увидит человек:** картинку в реальном размере, увеличенный фрагмент на белом, короткое
-   видео. Спорите: покажи варианты A, B, C рядом.
-4. **Сам смотри на каждую картинку** до показа и ищи дефекты. Проверки по цвету врут, глаз нет.
-5. **Не выдумывай.** Не знаешь, как сделать движение: раздел «Когда не знаешь» ниже.
-6. **Веди заметки персонажа** в документах проекта (например, `docs/characters/<имя>.md`): решения человека, числа,
-   источники, ошибки.
-7. **Не трогай принятое.** Исправление касается только того, что назвал человек.
-8. Следуй правилам и структуре проекта. Ничего не удаляй и не ставь без спроса. Перед рендером видео нужно хотя бы
-   5 ГБ свободного места, кадры удаляй сразу после сборки.
-9. Говори с человеком на его языке, коротко. Решения человека задавай вопросом с 2–4 вариантами и рекомендацией.
+1. **One character at a time.** Start the second when the first is accepted.
+2. **The person approves every step:** the style, each picture, each video. A yes for one is not a yes for the next.
+3. **Show it as a player will see it:** the real size, an enlarged piece, a short video.
+4. **Look at every picture yourself** before you show it, and measure what can be measured. Do not offer variants that
+   share the same fault.
+5. **Do not invent.** If you do not know how a movement is done, see "When you do not know" below.
+6. **Keep notes on the character** in the project's documents: decisions, numbers, sources, mistakes.
+7. **Leave accepted work alone.** A fix touches only what the person named.
+8. Follow the project's rules. Delete and install nothing without asking. Keep 5 GB free before rendering video and
+   delete the frames right after.
+9. Speak the person's language, briefly. Ask for decisions with two to four options and a recommendation.
 
-## Шаг 1. Сначала проект, потом вопросы
+## Step 1. The project first, then the questions
 
-Изучи проект сам: на чём он (веб, React, PixiJS, Phaser, Unity, Godot, видео), где лежат картинки и код, есть ли
-персонажи и стиль, какие правила, что установлено (Python, Node.js, ffmpeg, Playwright). Потом одним сообщением
-скажи, что понял, и задай пронумерованно только то, на что проект не ответил:
+Find out what it is built with (web, React, PixiJS, Phaser, Unity, Godot, video), where pictures and code live, whether
+there is a style and other characters, and what is installed. Then say in one message what you understood, and ask only
+what the project did not answer:
 
-1. Кто персонаж: имя, возраст, кто он, характер, одежда. Есть ли рисунок, фото, описание?
-2. Стиль: примеры, которые нравятся?
-3. Где в проекте он живёт: экран или сцена, размер на экране? Нужно ли отдельно видео?
-4. Кадр: лицо, по пояс или в полный рост? По пояс проверено до мелочей, полный рост через поиск и пробы.
-5. Движения: дышит, моргает, смотрит, говорит (по тексту или под голос), радуется, злится, своё движение, волосы,
-   руки, ходьба.
-6. Сколько персонажей? Несколько: один стиль и один масштаб.
-7. Каким генератором рисуем, есть ли подписка? Можно ли ставить недостающие программы?
+1. Who is the character: name, age, occupation, temper, clothes? Is there a drawing or a photo?
+2. Style: examples they like?
+3. Where does it live: screen or scene, size on screen? Is a video needed too?
+4. Framing: face, waist up or full height? Waist up is proven; full height goes through research and trials.
+5. Movements: breath, blink, glances, speech (from text or a voice), joy, anger, a gesture of their own, hair, arms.
+6. How many characters? Several means one style and one scale.
+7. Which image generator, is there a subscription, and may you install missing programs?
 
-Не ответил: предложи вариант по умолчанию.
+If there is no answer, propose a default.
 
-## Шаг 2. Модели: кто ведёт, кто рисует
+## Step 2. Who leads, who draws
 
-Проверь поиском, что названия и условия ещё актуальны, и предложи:
-- **ведёт работу:** Claude Opus 5.5 в Claude Code (у нас); замена: самая сильная модель в Codex CLI или Cursor;
-- **рисует:** генератор картинок ChatGPT. Удобно через Codex CLI на подписке ChatGPT: `codex exec` с просьбой один
-  раз вызвать встроенную генерацию картинок, референсы флагом `-i файл.png`, результат в
-  `~/.codex/generated_images/`. Вход только через ChatGPT: с ключом API каждая картинка платная. Без Codex: ты пишешь
-  промпт и список референсов, человек рисует в ChatGPT и кладёт файл в проект;
-- **замена генератора:** любой, кто рисует по 1–3 референсам, держит одно лицо от картинки к картинке и даёт ровный
-  однотонный фон. Проверь на одном листе до остальных;
-- **сетка, которая гнётся,** из стека проекта: в вебе свой WebGL или PixiJS `MeshPlane`, в Unity пакет 2D Animation,
-  в Godot `Polygon2D` со `Skeleton2D`. Нарезка: Python с Pillow. Видео: ffmpeg.
+Check that names and terms are current, then propose:
+- **leads:** the strongest coding model at hand (we used Claude Opus 5.5 in Claude Code);
+- **draws:** ChatGPT's image generation, handy through the Codex CLI on a subscription: `codex exec` with a request to
+  call the built-in image generation once, references with `-i file.png`, the result in `~/.codex/generated_images/`.
+  Sign in with ChatGPT: with an API key every picture is billed. Without Codex, write the prompt and the list of
+  references and let the person draw it in ChatGPT;
+- **another generator:** any that draws from one or two references and gives a flat background. Test it on the "change
+  only the mouth" edit first: that is where generators fail;
+- **the bending mesh:** your own WebGL or PixiJS `MeshPlane` on the web, the 2D Animation package in Unity, `Polygon2D`
+  with `Skeleton2D` in Godot. Cutting: Python with Pillow. Video: ffmpeg.
 
-## Шаг 3. Стиль и пропорции
+## Step 3. Style and proportions
 
-1. 3–5 картинок стиля и 1–3 свободных фото с подходящей внешностью (Wikimedia Commons, Unsplash), источники в
-   заметки. Референсы для понимания, не для копирования чужого персонажа.
-2. **Библия стиля:** абзац о том, как нарисованы лицо, глаза, нос, рот, волосы, одежда, тени, контур. Дословно в
-   каждый промпт.
-3. **Силуэт пропорций** в процентах кадра: голова, линия глаз, подбородок, ширина плеч. Без чисел генератор рисует
-   большую голову на узких плечах.
-4. **Образец:** один персонаж в стиле, человек утверждает. Несколько персонажей: новых рисуй групповым листом 3×2,
-   где первая клетка уже утверждённый.
+1. Three to five pictures of the style and one to three free photos of a similar person; note the sources. They are for
+   understanding, not for copying somebody's character.
+2. **Style paragraph:** how the face, eyes, nose, mouth, hair, clothes, shadows and outline are drawn. Word for word in
+   every prompt.
+3. **Proportions as numbers:** head, eye line, chin, shoulder width in percent of the frame. Without them you get a big
+   head on narrow shoulders.
+4. **A sample:** one character in the style, approved by the person. For every later character this picture is the only
+   reference. It sets how things are drawn, never whose face it is.
 
-## Шаги 4–7
+## Steps 4 to 7
 
-4. **Листы** (`references/sheets.md`): лист слоёв (целиком, лысый, только волосы), лист шести лиц, лист шести ртов.
-   Пурпурный фон, строго анфас, одинаковая рамка. Уплыло лицо дважды: рисуй с нуля, не латай.
-5. **Нарезка** (`references/cutting.md`): ключ и чистка каймы, кадры одного размера по голове, разметка руками по
-   сетке, волосы за головой и над бровями поверх, один нос на все лица, рот только губами.
-6. **Живой персонаж** (`references/motion.md`): слои на сетке, одни часы на всё, веса (голова на шее, одежда не
-   гнётся), тайминги моргания, взгляда, речи, реакций, прядей. Стенд для проверки, потом место в проекте.
-7. **Видео 60 fps** (`references/motion.md`): по кадрам на виртуальных часах, никогда не записью экрана. Подписи,
-   проверка восьми кадров, удаление кадров.
+4. **Pictures** (`references/pictures.md`): complete, bald, hair alone; then every mouth, eye and expression as a small
+   change of the bald frame. Never a new drawing of the whole face.
+5. **Cutting** (`references/cutting.md`): key out the background, one frame size for all, marks by hand.
+6. **The living character** (`references/motion.md`): layers on one mesh, one clock, weights, timings. A test page
+   first, then its place in the project.
+7. **Video** (`references/motion.md`): frame by frame on a virtual clock, never a screen recording.
 
-## Когда не знаешь, как сделать движение
+## When you do not know how to do a movement
 
-Руки, ноги, походка, поворот, одежда, хвост, крылья:
-1. Ищи первичные источники: документация Live2D Cubism (стандартные параметры, физика), Spine (кости, сетки, IK,
-   физические ограничения), DragonBones и Rive, 12 принципов анимации Диснея, «The Animator's Survival Kit»
-   Ричарда Уильямса, таблица ртов Престона Блэра.
-2. Выпиши 3–7 правил с числами и ссылками в заметки, покажи человеку короткой запиской.
-3. Сделай пробу на одной части (одна рука, шаг на месте), сними видео, покажи. Только после «да» делай остальное.
-4. Нужны новые листы (руки в 3–4 позах, ноги отдельно): рисуй по правилам `references/sheets.md`.
+Arms, legs, a walk, a turn, clothes, a tail, wings:
+1. Read the primary sources: Live2D Cubism (standard parameters, physics), Spine (bones, meshes, IK, physics
+   constraints), Rive, Disney's twelve principles, Richard Williams' "The Animator's Survival Kit", Preston Blair's
+   mouth chart.
+2. Write three to seven rules with numbers and links into the notes and show them to the person.
+3. Try one part, make a video, show it. Do the rest only after a yes.
+4. Draw new pictures by the rules in `references/pictures.md`.
 
-Полный рост: части тела отдельными слоями с нахлёстом на суставах, каждая на своей гнущейся сетке, кости с IK для
-ног, вторичное движение одежды и волос. Жёсткие куски на шарнирах выглядят деревянными. Сложный жест руки часто
-проще нарисовать несколькими позами и менять их за коротким движением.
+For full height: body parts as separate layers that overlap at the joints, each on its own bending mesh, bones with IK
+for the legs. Stiff pieces on hinges look wooden. A complex hand gesture is often easier as a few drawn poses changed
+during a quick movement.
 
-## Точки проверки для человека
+## Begin
 
-Отмечай в заметках, когда человек сказал «да»: ответы и план; модели и программы; библия стиля, силуэт, образец;
-лист слоёв; лист лиц; лист ртов; нарезка (лица рядом, волосы сидят, нос не прыгает); стенд; видео; персонаж на месте
-в проекте.
-
-## Начни
-
-Изучи проект, затем одним сообщением напиши, что понял, и задай оставшиеся вопросы шага 1.
+Look at the project, then write one message: what you understood and the questions of step 1 that remain.

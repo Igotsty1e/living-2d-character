@@ -1,21 +1,30 @@
 # living-2d-character
 
-Скилл для ИИ-агента: живой 2D-персонаж прямо в вашем проекте. Персонаж дышит, моргает, водит глазами, говорит
-губами по слогам, радуется, обижается, а волосы качаются прядями. Агент рисует его генератором картинок, режет на слои
-скриптами и оживляет в коде вашего проекта, без Live2D, Spine и других платных программ анимации.
+A talking 2D character in your game, without Live2D or Spine: pictures drawn in parts, one mesh that bends, and a page
+of WebGL. Here is a working example and a skill that lets a coding agent make your own character in your own project.
 
-## Установка
+![Max, a young bank teller in a blue suit, says a line and blinks](example/max.webp)
 
-Claude Code, для всех проектов:
+По-русски: [ru/README.md](ru/README.md).
+
+## Start here: run the example
+
+```bash
+git clone https://github.com/Igotsty1e/living-2d-character
+cd living-2d-character/example
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000`, type a line, press **Say it**. It is one HTML file and nine pictures, no build step. To try
+your own character, replace the pictures in `example/max/` with square WebP files of the same size and names: every one is
+the same full frame with one part in its place. Then set `NECK` and `LIDS` at the top of the script.
+
+## Then: let an agent make your character
+
+Claude Code, for all your projects:
 
 ```bash
 git clone https://github.com/Igotsty1e/living-2d-character ~/.claude/skills/living-2d-character
-```
-
-Claude Code, только для одного проекта (из корня проекта):
-
-```bash
-git clone https://github.com/Igotsty1e/living-2d-character .claude/skills/living-2d-character
 ```
 
 Codex CLI:
@@ -24,41 +33,28 @@ Codex CLI:
 git clone https://github.com/Igotsty1e/living-2d-character ~/.codex/skills/living-2d-character
 ```
 
-Перезапустите агента, откройте его в своём проекте и напишите: **«Сделай живого персонажа»**.
+Restart the agent, open it in your project and write: **"Make a living character"**. In Cursor or another agent, clone
+the repository into the project and write: "Read living-2d-character/SKILL.md and follow it".
 
-Без скиллов (Cursor и другие агенты): откройте [`prompt.md`](prompt.md), скопируйте весь текст и вставьте агенту в
-чат в своём проекте. Это та же инструкция, сжатая в один текст.
+The agent looks at your project, asks what it could not find out, then goes step by step: style, pictures, cutting,
+animation. It stops for your approval after each one. A character takes from an evening to a couple of days.
 
-## Что будет дальше
+You need an agent that works with files and a terminal, an image generator that draws from a reference picture (we use
+ChatGPT through the Codex CLI), and Python 3 with Pillow. For video, ffmpeg and Playwright.
 
-1. Агент изучит проект: на чём он написан, где картинки, есть ли стиль и персонажи.
-2. Одним сообщением скажет, что понял, и спросит недостающее: кто персонаж, стиль, где он живёт, какие движения нужны.
-3. Предложит, какая модель ведёт работу, а какая рисует.
-4. Пойдёт по шагам: стиль, листы персонажа, нарезка, живой персонаж в коде, видео 60 fps. После каждого шага покажет
-   результат и подождёт вашего «да».
+## What is inside
 
-Один персонаж займёт от вечера до пары дней. Генератор потратит 3–6 картинок на персонажа плюс переделки.
+- [`example/`](example/): Max, who breathes, blinks and says what you type;
+- [`SKILL.md`](SKILL.md): the order of work and the questions the agent asks;
+- [`references/pictures.md`](references/pictures.md): what to draw, with prompts, and how to keep one face;
+- [`references/cutting.md`](references/cutting.md): from pictures to layers;
+- [`references/motion.md`](references/motion.md): the mesh, every timing, video frame by frame;
+- [`references/mistakes.md`](references/mistakes.md): what we got wrong.
 
-## Что нужно
+## Where it comes from
 
-- агент, который работает с файлами и терминалом: Claude Code (мы работали с Claude Opus 5.5), Codex CLI или Cursor;
-- генератор картинок, который рисует по референсам: удобнее всего ChatGPT через Codex CLI на подписке;
-- Python 3 с Pillow и ffmpeg; для веба ещё Node.js и Playwright. Агент предложит поставить недостающее.
+The clients of our browser game [Bankster](https://actuallyshipped.com/games/bankster/) are made this way, 66 people so
+far, all from the waist up and facing the viewer. Arms, legs and walking are not solved here: the skill tells the agent
+to look up how they are done and try one part first.
 
-## Что внутри
-
-- [`SKILL.md`](SKILL.md): порядок работы, вопросы, выбор моделей, стиль, что делать с незнакомым движением;
-- [`references/sheets.md`](references/sheets.md): листы «на вырезку» и шаблоны промптов;
-- [`references/cutting.md`](references/cutting.md): нарезка на слои;
-- [`references/motion.md`](references/motion.md): оживление в коде, тайминги, видео по кадрам;
-- [`references/mistakes.md`](references/mistakes.md): наши ошибки;
-- [`prompt.md`](prompt.md): всё то же одним текстом для агентов без скиллов.
-
-Кода здесь нет: скрипты нарезки и код персонажа агент пишет под ваш проект сам.
-
-## Откуда это
-
-Так мы оживляем персонажей нашей браузерной игры [Bankster](https://actuallyshipped.com/games/bankster/). Портреты
-по пояс проверены на десятках персонажей; руки, ноги и полный рост агент делает через поиск первоисточников и пробы.
-
-Лицензия MIT.
+MIT licence, Max's pictures included.
